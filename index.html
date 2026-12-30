@@ -678,6 +678,29 @@ if(installButton)installButton.addEventListener('click',async()=>{
 });
 if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
  </script> 
+ <!-- Add this block before </body> in index.html -->
+<div id="cs-ios-install-modal" hidden aria-hidden="true" role="dialog"
+ aria-modal="true" aria-labelledby="cs-ios-install-title">
+ <section class="cs-ios-install-card">
+  <div class="cs-ios-install-head">
+   <img src="./icons/icon-192.png" alt="شعار درع المجتمع">
+   <div>
+    <h2 class="cs-ios-install-title" id="cs-ios-install-title">تثبيت درع المجتمع</h2>
+    <p class="cs-ios-install-subtitle">Community Shield · تطبيق ويب مستقل</p>
+   </div>
+  </div>
+  <ol class="cs-ios-install-steps">
+   <li>اضغط زر المشاركة في Safari <span class="cs-ios-share-symbol">↑</span>.</li>
+   <li>اختر «إضافة إلى الشاشة الرئيسية».</li>
+   <li>اترك الاسم «درع المجتمع»، ثم اضغط «إضافة».</li>
+  </ol>
+  <div class="cs-ios-install-actions">
+   <button type="button" class="cs-ios-install-primary" id="cs-ios-install-close">حسنًا</button>
+  </div>
+  <p class="cs-ios-install-note">إذا كنت تستخدم متصفحًا آخر، افتح رابط المنصة في Safari أولًا.
+  لا يستطيع الموقع تنفيذ خطوة «إضافة» نيابةً عنك؛ يلزم تأكيدها من نظام iPhone.</p>
+ </section>
+</div>
  <script src="./ios-install.js" defer></script>
 </body>
 </html>
