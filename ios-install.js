@@ -1,4 +1,3 @@
-
 /* Community Shield - iPhone Install Controller */
 (() => {
   "use strict";
