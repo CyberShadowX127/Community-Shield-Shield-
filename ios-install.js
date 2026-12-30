@@ -1,74 +1,46 @@
-here
-/* Community Shield - iPhone Install Controller */
+/* Community Shield - Always Visible iPhone Install Button */
 (() => {
-  "use strict";
+  function init() {
+    const androidButton = document.getElementById("installApp");
+    if (!androidButton) return;
 
-  function initIOSInstall() {
-    const iphoneButton = document.getElementById("cs-iphone-install");
-    const modal = document.getElementById("cs-ios-install-modal");
-    const closeButton = document.getElementById("cs-ios-install-close");
+    if (document.getElementById("cs-iphone-install")) return;
 
-    if (!iphoneButton) {
-      console.warn("Community Shield: iPhone button not found.");
-      return;
-    }
-
-    if (iphoneButton.dataset.initialized === "true") return;
-    iphoneButton.dataset.initialized = "true";
+    const iphoneButton = document.createElement("button");
+    iphoneButton.id = "cs-iphone-install";
+    iphoneButton.type = "button";
+    iphoneButton.className = androidButton.className;
+    iphoneButton.textContent = " تثبيت iPhone";
 
     iphoneButton.style.display = "inline-flex";
     iphoneButton.style.visibility = "visible";
     iphoneButton.style.opacity = "1";
+    iphoneButton.style.marginInlineStart = "8px";
 
-    function openInstructions() {
-      if (!modal) {
+    androidButton.insertAdjacentElement("afterend", iphoneButton);
+
+    iphoneButton.addEventListener("click", () => {
+      const modal = document.getElementById("cs-ios-install-modal");
+
+      if (modal) {
+        modal.hidden = false;
+        modal.setAttribute("aria-hidden", "false");
+        document.body.classList.add("cs-ios-modal-open");
+      } else {
         alert(
-          "تثبيت درع المجتمع على iPhone:\n\n" +
-          "1. افتح المنصة باستخدام متصفح Safari على iPhone.\n" +
+          "لتثبيت درع المجتمع على iPhone:\n\n" +
+          "1. افتح المنصة باستخدام Safari.\n" +
           "2. اضغط زر المشاركة.\n" +
           "3. اختر إضافة إلى الشاشة الرئيسية.\n" +
           "4. اضغط إضافة."
         );
-        return;
-      }
-
-      modal.hidden = false;
-      modal.setAttribute("aria-hidden", "false");
-      document.body.classList.add("cs-ios-modal-open");
-    }
-
-    function closeInstructions() {
-      if (!modal) return;
-
-      modal.hidden = true;
-      modal.setAttribute("aria-hidden", "true");
-      document.body.classList.remove("cs-ios-modal-open");
-    }
-
-    iphoneButton.addEventListener("click", openInstructions);
-
-    if (closeButton) {
-      closeButton.addEventListener("click", closeInstructions);
-    }
-
-    if (modal) {
-      modal.addEventListener("click", event => {
-        if (event.target === modal) {
-          closeInstructions();
-        }
-      });
-    }
-
-    document.addEventListener("keydown", event => {
-      if (event.key === "Escape" && modal && !modal.hidden) {
-        closeInstructions();
       }
     });
   }
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initIOSInstall);
+    document.addEventListener("DOMContentLoaded", init);
   } else {
-    initIOSInstall();
+    init();
   }
 })();
