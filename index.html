@@ -137,6 +137,45 @@ body.dark .library-filter{background:#1b2d42;color:#eaf0f6;border-color:#40546b}
 </style>
 
 <style>
+ 
+/* COMMUNITY SHIELD - HEADER & INSTALL BUTTON */
+/* إزالة الفراغ بجانب القائمة على الهاتف */
+@media (max-width: 700px) {
+  .header .container.nav {
+    position: relative;
+    padding-left: 0 !important;
+  }
+
+  .menu {
+    position: absolute;
+    left: 0 !important;
+    margin-left: 0 !important;
+    z-index: 10;
+  }
+}
+
+/* زر تثبيت التطبيق بألوان متحركة */
+#installApp {
+  background: var(--rainbow) !important;
+  background-size: 300% 100% !important;
+  animation: rainbowMove 7s linear infinite !important;
+  color: #fff !important;
+  border: none !important;
+  font-weight: 900;
+  box-shadow: 0 8px 22px rgba(123, 47, 247, .20);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+/* تأثير الضغط */
+#installApp:active {
+  transform: scale(.96);
+}
+
+/* الحفاظ على وضوح الزر في الوضع الداكن */
+body.dark #installApp {
+  color: #fff !important;
+}
+ 
 :root{--rainbow:linear-gradient(115deg,#ef476f,#ff9f1c,#ffd166,#06d6a0,#118ab2,#7b2ff7,#ef476f)}
 body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(120deg,#fff8fa,#f5fbff,#f7fff9,#fffaf1);background-size:300% 300%;animation:ambientFlow 22s ease infinite}
 @keyframes ambientFlow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
