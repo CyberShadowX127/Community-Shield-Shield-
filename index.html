@@ -157,7 +157,6 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;bac
  <link rel="apple-touch-icon" href="./icons/icon-192.png">
 <link rel="stylesheet" href="./ios-install.css">
 </head>
-</head>
 <body>
 <div class="topline"></div>
 <header class="header">
@@ -678,7 +677,7 @@ if(installButton)installButton.addEventListener('click',async()=>{
  else {alert('للتثبيت: افتح الموقع من Chrome على أندرويد، ثم القائمة ⋮ ثم "تثبيت التطبيق" أو "إضافة إلى الشاشة الرئيسية". يجب نشر ملفات التطبيق على HTTPS.');}
 });
 if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-
-</script>
+ </script> 
+ <script src="./ios-install.js" defer></script>
 </body>
 </html>
