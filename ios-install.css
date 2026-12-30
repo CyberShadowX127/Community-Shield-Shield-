@@ -25,3 +25,14 @@
 .cs-ios-install-secondary{color:#fff;background:#3b4052}
 .cs-ios-install-note{color:#bfc5d5;font-size:12px;line-height:1.7;margin:14px 0 0}
 body.cs-ios-modal-open{overflow:hidden}
+/* Animated Rainbow Install Buttons */
+#installApp,
+#cs-iphone-install {
+  background: var(--rainbow) !important;
+  background-size: 300% 100% !important;
+  animation: rainbowMove 18s linear infinite !important;
+  color: #fff !important;
+  border: 0 !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+}
