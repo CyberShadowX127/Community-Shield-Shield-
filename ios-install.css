@@ -25,3 +25,22 @@
 .cs-ios-install-secondary{color:#fff;background:#3b4052}
 .cs-ios-install-note{color:#bfc5d5;font-size:12px;line-height:1.7;margin:14px 0 0}
 body.cs-ios-modal-open{overflow:hidden}
+/* Community Shield - iPhone Button Style */
+#cs-iphone-install {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px;
+  visibility: visible !important;
+  opacity: 1 !important;
+  cursor: pointer !important;
+  border: 1px solid rgba(255,255,255,.2) !important;
+  border-radius: 12px !important;
+  padding: 10px 14px !important;
+  color: #fff !important;
+  background: linear-gradient(110deg,#087fbd,#6542c5,#d52d78) !important;
+  font: inherit !important;
+  font-weight: 700 !important;
+  white-space: nowrap !important;
+  pointer-events: auto !important;
+}
