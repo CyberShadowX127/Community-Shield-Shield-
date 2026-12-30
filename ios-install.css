@@ -1,0 +1,27 @@
+#cs-ios-install-modal[hidden]{display:none!important}
+#cs-ios-install-modal{
+ position:fixed;inset:0;z-index:99999;display:grid;place-items:center;
+ padding:20px;background:rgba(5,10,22,.74);backdrop-filter:blur(8px);
+ -webkit-backdrop-filter:blur(8px);direction:rtl;font-family:inherit
+}
+.cs-ios-install-card{
+ width:min(100%,390px);color:#fff;background:#202333;
+ border:1px solid rgba(255,255,255,.14);border-radius:24px;padding:24px;
+ box-shadow:0 24px 80px rgba(0,0,0,.4)
+}
+.cs-ios-install-head{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.cs-ios-install-head img{width:64px;height:64px;border-radius:16px;object-fit:cover}
+.cs-ios-install-title{margin:0 0 4px;font-size:21px;font-weight:800}
+.cs-ios-install-subtitle{margin:0;color:#c8cede;font-size:13px}
+.cs-ios-install-steps{margin:18px 0;padding:0 22px 0 0;line-height:1.9;color:#f1f4fa}
+.cs-ios-install-steps li{margin:8px 0}
+.cs-ios-share-symbol{display:inline-flex;align-items:center;justify-content:center;
+ width:27px;height:27px;border-radius:7px;margin:0 4px;color:#1677ff;
+ background:#eaf2ff;font-weight:900;font-size:18px}
+.cs-ios-install-actions{display:flex;gap:10px;margin-top:20px}
+.cs-ios-install-actions button{flex:1;border:0;border-radius:13px;padding:13px 10px;
+ font:inherit;font-weight:700;cursor:pointer}
+.cs-ios-install-primary{color:#fff;background:linear-gradient(110deg,#087fbd,#6542c5,#d52d78)}
+.cs-ios-install-secondary{color:#fff;background:#3b4052}
+.cs-ios-install-note{color:#bfc5d5;font-size:12px;line-height:1.7;margin:14px 0 0}
+body.cs-ios-modal-open{overflow:hidden}
