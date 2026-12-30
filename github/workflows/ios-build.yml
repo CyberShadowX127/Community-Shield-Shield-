@@ -1,0 +1,68 @@
+
+name: Community Shield iOS Build
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - ios-native
+    paths:
+      - '.github/workflows/ios-build.yml'
+      - 'package.json'
+      - 'capacitor.config.json'
+      - 'www/**'
+      - 'ios-install.js'
+      - 'ios-install.css'
+
+permissions:
+  contents: read
+
+jobs:
+  build-ios:
+    runs-on: xcode-27
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Copy installation assets
+        run: |
+          cp ios-install.js www/
+          cp ios-install.css www/
+
+      - name: Add iOS platform
+        run: npx cap add ios
+
+      - name: Sync iOS project
+        run: npx cap sync ios
+
+      - name: Build iOS Simulator App
+        run: |
+          xcodebuild \
+            -project ios/App/App.xcodeproj \
+            -scheme App \
+            -sdk iphonesimulator \
+            -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath ios/build \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+      - name: Package app
+        run: |
+          cd ios/build/Build/Products/Debug-iphonesimulator
+          zip -r Community-Shield-iOS-Simulator.zip App.app
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Community-Shield-iOS-Simulator
+          path: ios/build/Build/Products/Debug-iphonesimulator/Community-Shield-iOS-Simulator.zip
