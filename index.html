@@ -248,7 +248,37 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;bac
 #backtop{background:var(--rainbow);background-size:250% 100%;animation:rainbowMove 15s linear infinite}
 @media(max-width:900px){.links{display:none;position:absolute;top:78px;right:18px;left:18px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px;box-shadow:var(--shadow);flex-direction:column;align-items:stretch}.links.open{display:flex}.links a{padding:7px 4px}.nav-actions .btn{display:none}.menu{display:block}.brand{min-width:auto}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}}
-</style>
+
+/* FINAL MOBILE HEADER SPACING FIX */
+@media (max-width: 700px) {
+  .header .container.nav {
+    justify-content: flex-start !important;
+    gap: 4px !important;
+    padding-left: 0 !important;
+    padding-right: 4px !important;
+  }
+
+  .menu {
+    position: relative !important;
+    left: auto !important;
+    transform: none !important;
+    margin: 0 !important;
+    flex-shrink: 0 !important;
+  }
+
+  .nav-tools {
+    margin: 0 !important;
+    gap: 3px !important;
+    flex-shrink: 0 !important;
+  }
+
+  .brand {
+    margin-left: auto !important;
+    min-width: 0 !important;
+  }
+}
+
+ </style>
 
 <link rel="apple-touch-icon" href="./icons/icon-192.png">
  <link rel="apple-touch-icon" href="./icons/icon-192.png">
