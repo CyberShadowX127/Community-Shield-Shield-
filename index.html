@@ -133,9 +133,7 @@ html,body{max-width:100%;overflow-x:hidden}
 .owner-content-manager{border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:18px;background:var(--bg)}.owner-content-manager h3{margin:0 0 6px;color:var(--navy)}.owner-content-manager p,.owner-content-manager small{font-size:12px;color:var(--muted)}.content-admin-form{display:grid;gap:10px;margin:12px 0}.content-admin-form label{display:grid;gap:5px;font-size:12px;font-weight:900;color:var(--navy)}.content-admin-form input,.content-admin-form textarea,.content-admin-form select{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--white);color:var(--ink);font:inherit}.admin-added-list{display:grid;gap:7px;margin:12px 0}.admin-added-item{display:flex;justify-content:space-between;gap:8px;align-items:center;background:var(--white);padding:9px;border-radius:10px;font-size:12px}.admin-added-item button{border:0;background:#fbe8e8;color:#9d202b;border-radius:8px;padding:6px 9px;font-weight:800}
 body.dark .library-filter{background:#1b2d42;color:#eaf0f6;border-color:#40546b}body.dark .library-filter.active{background:#eaf0f6;color:#172638}body.dark .library-category{background:#183d56;color:#b9e4ff}
 @media(max-width:900px){.library-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.library-grid{grid-template-columns:1fr}.library-meta .library-date{margin-inline-start:0;width:100%}.article-dialog{padding:16px}}
-
 </style>
-
 <style>
  
 /* MOBILE HEADER - FIX SPACING */
@@ -146,7 +144,6 @@ body.dark .library-filter{background:#1b2d42;color:#eaf0f6;border-color:#40546b}
     gap: 6px !important;
     padding: 10px 5px !important;
   }
-
   .menu {
     position: relative !important;
     left: auto !important;
@@ -154,37 +151,31 @@ body.dark .library-filter{background:#1b2d42;color:#eaf0f6;border-color:#40546b}
     flex-shrink: 0 !important;
     margin: 0 !important;
   }
-
   .nav-tools {
     margin: 0 !important;
     flex-shrink: 0 !important;
     gap: 5px !important;
   }
-
   .brand {
     margin-left: auto !important;
     flex-shrink: 1 !important;
     min-width: 0 !important;
   }
-
   .brand strong {
     font-size: 14px !important;
     white-space: nowrap !important;
   }
-
   #installApp {
     max-width: none !important;
     font-size: 11px !important;
     padding: 9px 10px !important;
   }
-
   #themeToggle {
     max-width: none !important;
     font-size: 11px !important;
     padding: 9px 8px !important;
   }
 }
- 
 /* COMMUNITY SHIELD - HEADER & INSTALL BUTTON */
 /* إزالة الفراغ بجانب القائمة على الهاتف */
 @media (max-width: 700px) {
@@ -192,7 +183,6 @@ body.dark .library-filter{background:#1b2d42;color:#eaf0f6;border-color:#40546b}
     position: relative;
     padding-left: 0 !important;
   }
-
  .menu {
   position: absolute !important;
   left: 0 !important;
@@ -201,7 +191,6 @@ body.dark .library-filter{background:#1b2d42;color:#eaf0f6;border-color:#40546b}
   transform: translateX(-18px);
   z-index: 10;
 } 
-
 /* زر تثبيت التطبيق بألوان متحركة */
 #installApp {
   background: var(--rainbow) !important;
@@ -213,17 +202,14 @@ body.dark .library-filter{background:#1b2d42;color:#eaf0f6;border-color:#40546b}
   box-shadow: 0 8px 22px rgba(123, 47, 247, .20);
   transition: transform .25s ease, box-shadow .25s ease;
 }
-
 /* تأثير الضغط */
 #installApp:active {
   transform: scale(.96);
 }
-
 /* الحفاظ على وضوح الزر في الوضع الداكن */
 body.dark #installApp {
   color: #fff !important;
 }
- 
 :root{--rainbow:linear-gradient(115deg,#ef476f,#ff9f1c,#ffd166,#06d6a0,#118ab2,#7b2ff7,#ef476f)}
 body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(120deg,#fff8fa,#f5fbff,#f7fff9,#fffaf1);background-size:300% 300%;animation:ambientFlow 22s ease infinite}
 @keyframes ambientFlow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
@@ -248,38 +234,8 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;bac
 #backtop{background:var(--rainbow);background-size:250% 100%;animation:rainbowMove 15s linear infinite}
 @media(max-width:900px){.links{display:none;position:absolute;top:78px;right:18px;left:18px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px;box-shadow:var(--shadow);flex-direction:column;align-items:stretch}.links.open{display:flex}.links a{padding:7px 4px}.nav-actions .btn{display:none}.menu{display:block}.brand{min-width:auto}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}}
-
-/* FINAL MOBILE HEADER SPACING FIX */
-@media (max-width: 700px) {
-  .header .container.nav {
-    justify-content: flex-start !important;
-    gap: 4px !important;
-    padding-left: 0 !important;
-    padding-right: 4px !important;
-  }
-
-  .menu {
-    position: relative !important;
-    left: auto !important;
-    transform: none !important;
-    margin: 0 !important;
-    flex-shrink: 0 !important;
-  }
-
-  .nav-tools {
-    margin: 0 !important;
-    gap: 3px !important;
-    flex-shrink: 0 !important;
-  }
-
-  .brand {
-    margin-left: auto !important;
-    min-width: 0 !important;
-  }
-}
-
  </style>
-
+ 
 <link rel="apple-touch-icon" href="./icons/icon-192.png">
  <link rel="apple-touch-icon" href="./icons/icon-192.png">
 </head>
